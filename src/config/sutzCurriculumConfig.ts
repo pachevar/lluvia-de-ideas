@@ -308,6 +308,84 @@ export const SUTZ_CURRICULUM_MODULES: SutzModuleContent[] = [
     challenges: [],
     projects: []
   },
+  {
+    code: 'CRK-EXPRESION-C01',
+    pillarId: 'creatika',
+    pillarName: 'Creatika',
+    title: 'Taller de Expresión',
+    icon: '🎙️',
+    type: 'taller',
+    route: '/creatika/taller-de-expresion',
+    summary: 'Taller interactivo de escritura, voz, lectura expresiva, dicción, improvisación y respiración.',
+    pedagogicalCompetency: 'Expresión oral y escrita, modulación vocal y confianza comunicativa.',
+    challenges: [],
+    projects: []
+  },
+  {
+    code: 'CRK-CREACION-C01',
+    pillarId: 'creatika',
+    pillarName: 'Creatika',
+    title: 'Creación de Personajes',
+    icon: '🎭',
+    type: 'taller',
+    route: '/creatika/creacion-de-personajes',
+    summary: 'Arquetipos universales, neurociencia de la empatía, modulador 3D y forja de cromos con imagen.',
+    pedagogicalCompetency: 'Caracterización multidimensional, empatía narrativa y neurodiseño creativo.',
+    challenges: [],
+    projects: []
+  },
+  {
+    code: 'CRK-EMPRENDIMIENTO-C01',
+    pillarId: 'creatika',
+    pillarName: 'Creatika',
+    title: 'Emprendiendo en el Aula',
+    icon: '🚀',
+    type: 'taller',
+    route: '/creatika/emprendimiento-en-el-aula',
+    summary: 'Herramientas prácticas para liderazgo, pensamiento crítico, resiliencia y diseño de productos escolares.',
+    pedagogicalCompetency: 'Espíritu emprendedor, orientación al logro y descubrimiento vocacional.',
+    challenges: [],
+    projects: []
+  },
+  {
+    code: 'CRK-ARTETERAPIA-C01',
+    pillarId: 'creatika',
+    pillarName: 'Creatika',
+    title: 'NeuroArte Lab · Arte Terapia',
+    icon: '🪷',
+    type: 'laboratorio',
+    route: '/creatika/arte-terapia',
+    summary: 'Contención emocional en el aula con modelo ETC, respiración 4-4-6, termómetro cromático y lienzo mandala.',
+    pedagogicalCompetency: 'Gestión emocional, expresión plástica terapéutica y clima escolar saludable.',
+    challenges: [],
+    projects: []
+  },
+  {
+    code: 'CRK-CALENDARIO-C01',
+    pillarId: 'creatika',
+    pillarName: 'Creatika',
+    title: "Cholq'ij Lab · Calendario Maya",
+    icon: '☀️',
+    type: 'simulador',
+    route: '/creatika/calendario-maya',
+    summary: 'Calculadora mecánica del Cholq’ij (13×20), Haab’, Cuenta Larga y enciclopedia interactiva de Nahuales.',
+    pedagogicalCompetency: 'Cosmovisión maya, matemática vigesimal y valoración del patrimonio ancestral.',
+    challenges: [],
+    projects: []
+  },
+  {
+    code: 'CRK-TEATRO-C01',
+    pillarId: 'creatika',
+    pillarName: 'Creatika',
+    title: 'Escena Lab · Teatro Escolar',
+    icon: '🎭',
+    type: 'taller',
+    route: '/creatika/teatro',
+    summary: 'Estudio interactivo para montar obras escolares en 6 fases con cronómetro, elenco y respiración escénica.',
+    pedagogicalCompetency: 'Artes escénicas, trabajo colaborativo y proyección corporal y vocal.',
+    challenges: [],
+    projects: []
+  },
 
   // =========================================================================
   // ☁️ SUTZ (Mundo Virtual, Popol Vuh & Neurociencia)

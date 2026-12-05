@@ -270,6 +270,34 @@ export interface LandingConfig {
   };
 }
 
+export type SutzModuleCategory = 'creatika' | '100tek' | 'lab';
+
+export type SutzModuleAccessMode =
+  | 'public'
+  | 'code'
+  | 'account'
+  | 'code_or_account'
+  | 'teacher_only';
+
+export interface SutzModuleItem {
+  id: string;
+  code: string;
+  category: SutzModuleCategory;
+  order: number;
+  enabled: boolean;
+  title: string;
+  badge: string;
+  tag: string;
+  description: string;
+  icon: string;
+  route: string;
+  accentColor: string;
+  gradient?: string;
+  accessMode: SutzModuleAccessMode;
+  accessNote?: string;
+  isCustom?: boolean;
+}
+
 export interface PortalConfig {
   hero: {
     slogan: string;
@@ -294,6 +322,7 @@ export interface PortalConfig {
     'text-title': string;
   };
   map?: CustomHexagon[];
+  sutzModules?: SutzModuleItem[];
   creatika?: CreatikaConfig;
   tek100?: Tek100Config;
   techTreeNodes?: Record<string, TechNode>;

@@ -6,7 +6,7 @@ Esta documentación define la arquitectura de interconexión desacoplada entre *
 
 ## 1. Filosofía de Desacoplamiento
 
-1. **SUTZ opera 100% independiente:** Cualquier usuario, lector, estudiante o visitante puede navegar por el mapa virtual, jugar en Bingotenango, explorar el Sistema Solar o comprar libros sin necesidad de AcademiaQR.
+1. **SUTZ opera 100% independiente:** Cualquier usuario, lector, estudiante o visitante puede navegar por el mapa virtual, explorar Creatika, recorrer el Sistema Solar o consultar libros sin necesidad de AcademiaQR.
 2. **AcademiaQR opera 100% independiente:** Cualquier colegio puede utilizar AcademiaQR para tesorería, notas, asistencias, admisiones y tareas (Modalidad Libre con guías PDF y rúbricas) sin necesidad de SUTZ.
 3. **Interconexión Óptima:** Cuando un colegio contrata SUTZ, el Super Administrador lo habilita con un solo clic. A partir de ese momento, los docentes pueden asignar retos interactivos y los estudiantes sincronizan sus punteos y experiencia (XP, gemas y pergaminos) de manera bidireccional.
 

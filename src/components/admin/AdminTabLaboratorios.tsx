@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { PortalConfig } from '../../types';
+import type { AdminTabType } from './adminNavConfig';
 import { formatDateSpanish, formatTime12h, parseTimeRange } from '../../utils/dateUtils';
 
 interface AdminTabLaboratoriosProps {
@@ -7,6 +8,7 @@ interface AdminTabLaboratoriosProps {
   setLocalConfig: React.Dispatch<React.SetStateAction<PortalConfig | null>>;
   updateModule: (index: number, field: string, value: unknown) => void;
   updateModuleSkill: (moduleIndex: number, skillIndex: number, value: string) => void;
+  setActiveAdminTab?: (tab: AdminTabType) => void;
 }
 
 const EMOJI_PRESETS = ['🎬', '📜', '🎭', '🎨', '🤖', '🎙️', '💡', '✂️', '📱', '🏆', '📐', '🔬', '🚀', '🎪', '🧩', '🌟'];
@@ -19,11 +21,32 @@ const PHASE_PRESETS = [
   'Taller Especial STEAM'
 ];
 
-export default function AdminTabLaboratorios({ localConfig, setLocalConfig, updateModule, updateModuleSkill }: AdminTabLaboratoriosProps) {
+export default function AdminTabLaboratorios({ localConfig, setLocalConfig, updateModule, updateModuleSkill, setActiveAdminTab }: AdminTabLaboratoriosProps) {
   const [selectedModuleIdx, setSelectedModuleIdx] = useState(0);
 
   const modules = localConfig.laboratorios.modules || [];
   const currentMod = modules[selectedModuleIdx];
+
+  const handleMoveSessionOrder = (direction: 'up' | 'down') => {
+    const swapIdx = direction === 'up' ? selectedModuleIdx - 1 : selectedModuleIdx + 1;
+    if (swapIdx < 0 || swapIdx >= modules.length) return;
+    const reordered = [...modules];
+    const [moved] = reordered.splice(selectedModuleIdx, 1);
+    reordered.splice(swapIdx, 0, moved);
+    const renumbered = reordered.map((item, idx) => ({ ...item, id: idx + 1 }));
+    setLocalConfig((prev) =>
+      prev
+        ? {
+            ...prev,
+            laboratorios: {
+              ...prev.laboratorios,
+              modules: renumbered,
+            },
+          }
+        : null
+    );
+    setSelectedModuleIdx(swapIdx);
+  };
 
   const handlePrevModule = () => {
     if (selectedModuleIdx > 0) {
@@ -55,17 +78,28 @@ export default function AdminTabLaboratorios({ localConfig, setLocalConfig, upda
             LAB-HOME-C01
           </span>
         </div>
-        <span style={{ 
-          background: 'rgba(56, 189, 248, 0.15)', 
-          color: '#38bdf8', 
-          border: '1px solid rgba(56, 189, 248, 0.35)', 
-          padding: '4px 12px', 
-          borderRadius: '999px', 
-          fontSize: '0.8rem', 
-          fontWeight: 800 
-        }}>
-          {modules.length} Módulos Activos
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {setActiveAdminTab && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => setActiveAdminTab('sutz_modules')}
+            >
+              📦 Módulos Digitales LAB & Accesos
+            </button>
+          )}
+          <span style={{ 
+            background: 'rgba(56, 189, 248, 0.15)', 
+            color: '#38bdf8', 
+            border: '1px solid rgba(56, 189, 248, 0.35)', 
+            padding: '4px 12px', 
+            borderRadius: '999px', 
+            fontSize: '0.8rem', 
+            fontWeight: 800 
+          }}>
+            {modules.length} Módulos Activos
+          </span>
+        </div>
       </div>
       <p className="tab-section-desc">
         Configura los textos pedagógicos, competencias, habilidades, entregables de aula, cronogramas y fechas de cada módulo formativo con actualización instantánea.
@@ -114,7 +148,27 @@ export default function AdminTabLaboratorios({ localConfig, setLocalConfig, upda
               Haz clic en cualquier módulo de la barra para editar sus textos, entregables y fechas en tiempo real.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="admin-btn-secondary"
+              onClick={() => handleMoveSessionOrder('up')}
+              disabled={selectedModuleIdx <= 0}
+              style={{ padding: '6px 12px', fontSize: '0.82rem' }}
+              title="Subir este módulo en el orden del taller"
+            >
+              ↑ Subir Orden
+            </button>
+            <button
+              type="button"
+              className="admin-btn-secondary"
+              onClick={() => handleMoveSessionOrder('down')}
+              disabled={selectedModuleIdx >= modules.length - 1}
+              style={{ padding: '6px 12px', fontSize: '0.82rem' }}
+              title="Bajar este módulo en el orden del taller"
+            >
+              ↓ Bajar Orden
+            </button>
             <button
               type="button"
               className="admin-btn-secondary"

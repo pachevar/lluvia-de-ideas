@@ -2,13 +2,12 @@ export type AdminTabType =
   | 'inicio' 
   | 'videos'
   | 'neurociencia'
-  | 'libros'
+  | 'sutz_modules'
   | 'mapa'
   | 'curriculum'
   | 'techtree'
   | 'creatika' 
   | '100tek' 
-  | 'sistema_solar'
   | 'laboratorios'
   | 'tienda' 
   | 'viaje_del_heroe'
@@ -69,9 +68,9 @@ export const PILLAR_REGISTRY: Record<EducationalPillar, PillarDefinition> = {
     title: 'Sutz',
     tagline: 'El Gran Ecosistema que Aglutina Todo el Mundo Educativo',
     focusArea: 'Mundo Virtual Maya K\'iche\' & Conexión Universal',
-    description: 'Ecosistema central que articula Creatika, 100tek, LAB, Mercado, Tienda y Gran Galería mediante el mapa hexagonal y árbol tecnológico.',
+    description: 'Ecosistema central que articula Creatika, 100tek, LAB, Mercado, Tienda y Gran Galería mediante el catálogo unificado, mapa hexagonal y árbol tecnológico.',
     icon: '☁️',
-    targetTab: 'mapa',
+    targetTab: 'sutz_modules',
     color: '#10b981',
     secondaryColor: '#34d399',
     badge: 'Ecosistema Global',
@@ -180,6 +179,17 @@ export const PILLAR_NAV_CATEGORIES: AdminCategory[] = [
     badgeColor: '#10b981',
     items: [
       {
+        id: 'sutz_modules',
+        label: '📦 Módulos Sutz (Creatika · 100tek · LAB)',
+        icon: '📦',
+        description: 'Gestor central por categorías: ordena, activa/oculta, agrega módulos y configura reglas de acceso por código o cuenta',
+        keywords: ['modulos', 'sutz', 'creatika', '100tek', 'lab', 'orden', 'categorias', 'accesos', 'codigos', 'permisos'],
+        pillar: 'sutz',
+        badge: 'ORDEN & ACCESOS',
+        publicRoute: '/sutz',
+        roleDescription: 'Organizador central de módulos por categoría con ordenamiento y control de acceso'
+      },
+      {
         id: 'mapa',
         label: '🗺️ Editor del Mapa Hexagonal',
         icon: '🗺️',
@@ -241,16 +251,6 @@ export const PILLAR_NAV_CATEGORIES: AdminCategory[] = [
         pillar: 'creatika',
         publicRoute: '/creatika/construyendo-personaje',
         roleDescription: 'Diseño arquetípico y caracterización de héroes'
-      },
-      {
-        id: 'libros',
-        label: '📖 Libros & Cuentos Pedagógicos',
-        icon: '📖',
-        description: 'Gestión de textos escolares, cuentos pedagógicos y constelación literaria',
-        keywords: ['libros', 'juracan', 'libros pedagogicos', 'cuentos', 'textos', 'editorial', 'creatika', 'literatura'],
-        pillar: 'creatika',
-        publicRoute: '/nuestros-libros',
-        roleDescription: 'Biblioteca literaria y textos creativos de la editorial'
       }
     ]
   },
@@ -266,23 +266,13 @@ export const PILLAR_NAV_CATEGORIES: AdminCategory[] = [
     items: [
       {
         id: '100tek',
-        label: '⚡ 100tek (Secuencias Numéricas)',
+        label: '⚡ Suite 100tek (STEM, Sistema Solar & QR)',
         icon: '⚡',
-        description: 'Secuencias numéricas, sucesiones algebraicas y retos de lógica matemática',
-        keywords: ['100tek', 'stem', 'matematica', 'secuencias', 'algebra', 'ciencia', 'logica', 'calculo'],
+        description: 'Secuencias numéricas, simulador astronómico 3D, Atlas Anatómico 3D, Minecraft Educativo y códigos QR',
+        keywords: ['100tek', 'stem', 'matematica', 'secuencias', 'algebra', 'ciencia', 'logica', 'sistema solar', 'astronomia', 'planetas', 'atlas', 'qr'],
         pillar: '100tek',
         publicRoute: '/100tek/secuencias-numericas',
-        roleDescription: 'Plataforma interactiva de secuencias numéricas y razonamiento abstracto'
-      },
-      {
-        id: 'sistema_solar',
-        label: '🪐 Sistema Solar 3D',
-        icon: '🪐',
-        description: 'Simulador astronómico 3D: órbitas planetarias, satélites, magnitudes y exploración cósmica',
-        keywords: ['sistema solar', 'astronomia', 'planetas', 'sol', 'cosmos', '100tek', '3d', 'espacio', 'orbitas'],
-        pillar: '100tek',
-        publicRoute: '/100tek/sistema-solar',
-        roleDescription: 'Simulación 3D interactiva del cosmos y astronomía educativa'
+        roleDescription: 'Centro STEM: secuencias numéricas, Sistema Solar 3D, anatomía y generador QR'
       }
     ]
   },

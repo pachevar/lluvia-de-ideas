@@ -24,7 +24,7 @@ $$\mathbf{[PILAR]-[MÓDULO]-[TIPO][CORRELATIVO]}$$
 - `CRK`: **Creatika** (Artes visuales, Literatura, Creación narrativa)
 - `STZ`: **Sutz** (Mundo Virtual, Popol Vuh, Astronomía ancestral, Neurociencia)
 - `LAB`: **LAB** (Prácticas pedagógicas, Robótica, Animación)
-- `MKT`: **Mercado** (Dinámicas lúdicas, Bingotenango, Economía escolar)
+- `MKT`: **Mercado** (Tienda pedagógica, cotizaciones y economía escolar)
 - `TND`: **Tienda** (Publicaciones editoriales, Catálogo de libros y cuentos)
 
 ### 🏷️ Segmento 2: Clave del Módulo (`[MÓDULO]`)
@@ -34,7 +34,7 @@ Palabra mnemotécnica de 3 a 8 caracteres en mayúsculas:
 - `STORY`: Máquina de Cuentos
 - `COLOR`: Teoría del Color
 - `ROBOT`: Robótica Educativa
-- `BINGO`: Bingotenango
+- `TEATRO`: Teatro Escolar
 
 ### 🎯 Segmento 3: Tipo de Elemento y Correlativo (`[TIPO][01..99]`)
 - `-C01`, `-C02`...: **Contenido** (Módulo o simulador principal).

@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { deleteField, doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
-import type { PortalConfig, TiendaConfig, CustomHexagon, BookCollectionConfig, MercadoProductConfig, MercadoCategoryConfig, GranGaleriaConfig } from '../types';
+import type { PortalConfig, TiendaConfig, CustomHexagon, BookCollectionConfig, MercadoProductConfig, MercadoCategoryConfig, GranGaleriaConfig, SutzModuleItem } from '../types';
 import { generateDefaultTechTree } from '../utils/techTreeUtils';
 import { CONTACT } from '../constants';
 import { subscribeArchetypeAssets } from '../services/archetypeAssetsService';
+import { DEFAULT_SUTZ_MODULES, mergeSutzModules } from '../config/sutzModulesCatalog';
 import {
   DEFAULT_GRAN_GALERIA,
   LEGACY_FICTIONAL_CONTEST_IDS,
@@ -21,11 +22,30 @@ function normalizeGranGaleriaContests(galeria: GranGaleriaConfig): GranGaleriaCo
 }
 import { shrinkBase64Image } from '../utils/imageUpload';
 
+function isLegacyBingoHex(hex: CustomHexagon): boolean {
+  const code = (hex.code || '').toUpperCase();
+  const title = (hex.title || '').toLowerCase();
+  const target = (hex.action?.target || '').toLowerCase();
+  return (
+    code === 'MKT-BINGO-C01' ||
+    code === 'MKT-BOLETOS-C01' ||
+    title.includes('bingo') ||
+    target.includes('/bingo') ||
+    target.includes('/boletos')
+  );
+}
+
+function sanitizeLegacyBingoHexes(hexes: CustomHexagon[]): { cleaned: CustomHexagon[]; removed: boolean } {
+  const cleaned = hexes.filter((h) => !isLegacyBingoHex(h));
+  return { cleaned, removed: cleaned.length !== hexes.length };
+}
+
 interface PortalConfigContextProps {
   config: PortalConfig;
   loading: boolean;
   saveConfigToFirestore: (newConfig: PortalConfig) => Promise<void>;
   saveSutzMapToFirestore: (newMap: CustomHexagon[]) => Promise<void>;
+  saveSutzModulesToFirestore: (modules: SutzModuleItem[]) => Promise<void>;
   saveMercadoCollectionsToFirestore: (collections: BookCollectionConfig[]) => Promise<void>;
   saveMercadoProductsToFirestore: (products: MercadoProductConfig[]) => Promise<void>;
   saveMercadoCategoriesToFirestore: (categories: MercadoCategoryConfig[]) => Promise<void>;
@@ -198,6 +218,7 @@ export const DEFAULT_CONFIG: PortalConfig = {
     'bg-main': "#fbf9ff",
     'text-title': "#1a082e"
   },
+  sutzModules: DEFAULT_SUTZ_MODULES,
   creatika: {
     storyMachineIntro: "Combina personaje, escenario y conflicto para generar ideas de historias al instante.",
     colorTheoryIntro: "Explora la ciencia del color, modos HSL, contrastes y armonías interactivas."
@@ -631,12 +652,16 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
           }
         };
 
+        const rawPortalMap = Array.isArray(data.map) && data.map.length > 0 ? data.map : (DEFAULT_CONFIG.map || []);
+        const { cleaned: sanitizedPortalMap } = sanitizeLegacyBingoHexes(rawPortalMap);
+
         const mergedConfig: PortalConfig = {
           ...DEFAULT_CONFIG,
           ...data,
           hero: { ...DEFAULT_CONFIG.hero, ...(data.hero || {}) },
           landingConfig: mergedLanding,
-          map: Array.isArray(data.map) && data.map.length > 0 ? data.map : DEFAULT_CONFIG.map,
+          map: sanitizedPortalMap,
+          sutzModules: mergeSutzModules(data.sutzModules),
           techTreeNodes: data.techTreeNodes || DEFAULT_CONFIG.techTreeNodes,
           creatika: { ...DEFAULT_CONFIG.creatika, ...(data.creatika || {}) },
           tek100: { ...DEFAULT_CONFIG.tek100, ...(data.tek100 || {}) },
@@ -668,7 +693,10 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
           mercadoCategories: (Array.isArray(data.mercadoCategories) && data.mercadoCategories.length > 0)
             ? data.mercadoCategories
             : (prev.mercadoCategories && prev.mercadoCategories.length > 0 ? prev.mercadoCategories : (DEFAULT_CONFIG.mercadoCategories || [])),
-          granGaleria: data.granGaleria || prev.granGaleria || DEFAULT_CONFIG.granGaleria
+          granGaleria: data.granGaleria || prev.granGaleria || DEFAULT_CONFIG.granGaleria,
+          sutzModules: (prev.sutzModules && prev.sutzModules.length > 0)
+            ? prev.sutzModules
+            : mergedConfig.sutzModules
         }));
       } else {
         setDoc(configDocRef, DEFAULT_CONFIG).catch(err => {
@@ -711,8 +739,9 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
       if (snap.exists()) {
         const data = snap.data();
         if (Array.isArray(data.map) && data.map.length > 0) {
-          let hasUpdated = false;
-          const normalizedMap = data.map.map((hex: CustomHexagon) => {
+          const { cleaned: withoutBingo, removed: hadLegacyBingo } = sanitizeLegacyBingoHexes(data.map);
+          let hasUpdated = hadLegacyBingo;
+          const normalizedMap = withoutBingo.map((hex: CustomHexagon) => {
             const isGaleria = (hex.title || '').toLowerCase().includes('galer') || (hex.action?.target || '').toLowerCase().includes('galeria');
             if (isGaleria && hex.pillar !== 'creatika') {
               hasUpdated = true;
@@ -726,7 +755,7 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
           }));
           if (hasUpdated) {
             setDoc(sutzMapDocRef, { map: normalizedMap }, { merge: true }).catch(err => {
-              console.warn('[PortalConfigContext] Auto-update Gran Galería pilar:', err);
+              console.warn('[PortalConfigContext] Auto-update mapa Sutz:', err);
             });
           }
         }
@@ -735,6 +764,27 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
       console.warn('[PortalConfigContext] Listener config/sutz_map:', err);
     });
     return () => unsubMap();
+  }, []);
+
+  // Sincronización en tiempo real con el documento independiente 'config/sutz_modules'
+  // Centraliza el catálogo ordenado y reglas de acceso de Creatika, 100tek y LAB
+  useEffect(() => {
+    const modulesDocRef = doc(db, 'config', 'sutz_modules');
+    const unsubModules = onSnapshot(modulesDocRef, (snap) => {
+      if (snap.exists()) {
+        const data = snap.data() as { modules?: SutzModuleItem[] };
+        if (Array.isArray(data.modules)) {
+          const merged = mergeSutzModules(data.modules);
+          setConfig(prev => ({
+            ...prev,
+            sutzModules: merged
+          }));
+        }
+      }
+    }, (err) => {
+      console.warn('[PortalConfigContext] Listener config/sutz_modules:', err);
+    });
+    return () => unsubModules();
   }, []);
 
   // Sincronización en tiempo real con el documento independiente 'config/mercado_collections'
@@ -832,6 +882,21 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
       });
     }
   }, [config]);
+
+  const saveSutzModulesToFirestore = async (modules: SutzModuleItem[]) => {
+    const normalized = mergeSutzModules(modules);
+    const modulesDocRef = doc(db, 'config', 'sutz_modules');
+    await setDoc(modulesDocRef, { modules: normalized, updatedAt: new Date().toISOString() }, { merge: true });
+    setConfig((prev) => {
+      const updated = { ...prev, sutzModules: normalized };
+      try {
+        localStorage.setItem('portal_config_cache', JSON.stringify(updated));
+      } catch {
+        // ignore quota
+      }
+      return updated;
+    });
+  };
 
   const saveSutzMapToFirestore = async (newMap: CustomHexagon[]) => {
     const sutzMapDocRef = doc(db, 'config', 'sutz_map');
@@ -982,6 +1047,7 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
       archetypeImages,
       journeyStageImages,
       map,
+      sutzModules,
       granGaleria,
       mercadoProducts,
       mercadoCollections,
@@ -998,6 +1064,10 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
     if (map && Array.isArray(map) && map.length > 0) {
       await saveSutzMapToFirestore(map);
+    }
+
+    if (sutzModules !== undefined && Array.isArray(sutzModules)) {
+      await saveSutzModulesToFirestore(sutzModules);
     }
 
     if (mercadoCollections !== undefined && Array.isArray(mercadoCollections)) {
@@ -1029,6 +1099,7 @@ export const PortalConfigProvider: React.FC<{ children: React.ReactNode }> = ({ 
       loading,
       saveConfigToFirestore,
       saveSutzMapToFirestore,
+      saveSutzModulesToFirestore,
       saveMercadoCollectionsToFirestore,
       saveMercadoProductsToFirestore,
       saveMercadoCategoriesToFirestore,

@@ -1,174 +1,212 @@
+import { useMemo, useState } from 'react';
 import type { PortalConfig } from '../../types';
-import { PILLAR_REGISTRY } from './adminNavConfig';
+import { PILLAR_REGISTRY, type AdminTabType } from './adminNavConfig';
+import { getModulesByCategory, SUTZ_ACCESS_MODE_META } from '../../config/sutzModulesCatalog';
+import AdminTabSolarQr from './AdminTabSolarQr';
 
 interface AdminTab100tekProps {
   localConfig: PortalConfig;
   updateField: (section: string, field: string, value: unknown) => void;
-  mode?: 'all' | 'secuencias' | 'solar';
+  setActiveAdminTab?: (tab: AdminTabType) => void;
 }
 
-export default function AdminTab100tek({ localConfig, updateField, mode = 'all' }: AdminTab100tekProps) {
+export default function AdminTab100tek({
+  localConfig,
+  updateField,
+  setActiveAdminTab,
+}: AdminTab100tekProps) {
+  const [subTab, setSubTab] = useState<'general' | 'solar_qr'>('general');
+
   const tekInfo = PILLAR_REGISTRY['100tek'];
   const tek100 = localConfig.tek100 || {
-    numberSequencesIntro: "Descubre patrones lógicos, sucesiones algebraicas y retos de agilidad mental.",
-    solarSystemIntro: "Navega en 3D por la órbita de los planetas y sus magnitudes astronómicas."
+    numberSequencesIntro: 'Descubre patrones lógicos, sucesiones algebraicas y retos de agilidad mental.',
+    solarSystemIntro: 'Navega en 3D por la órbita de los planetas y sus magnitudes astronómicas.',
   };
+
+  const tekModules = useMemo(
+    () => getModulesByCategory(localConfig.sutzModules, '100tek', false),
+    [localConfig.sutzModules]
+  );
 
   const handleChange = (field: string, value: string) => {
     updateField('tek100', field, value);
   };
 
-  const isSolarOnly = mode === 'solar';
-  const isSecuenciasOnly = mode === 'secuencias';
-
   return (
-    <div className="admin-card card-glass animate-fade-in">
-      {/* Banner de Identidad del Pilar */}
-      <div 
-        className="admin-nested-header" 
-        style={{
-          borderLeft: `4px solid ${isSolarOnly ? '#38bdf8' : tekInfo.color}`,
-          background: `linear-gradient(90deg, ${isSolarOnly ? '#38bdf818' : tekInfo.color + '18'} 0%, transparent 100%)`,
-          padding: '16px 20px',
-          borderRadius: '12px',
-          marginBottom: '24px'
-        }}
-      >
-        <span className="admin-nested-icon" style={{ fontSize: '2.4rem' }}>
-          {isSolarOnly ? '🪐' : tekInfo.icon}
-        </span>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h3 style={{ margin: 0 }}>
-              {isSolarOnly ? '100tek: Sistema Solar 3D' : `Proyecto ${tekInfo.title}`}
-            </h3>
-            <span style={{ 
-              fontSize: '0.72rem', 
-              fontWeight: 800, 
-              background: `${isSolarOnly ? '#38bdf825' : tekInfo.color + '25'}`, 
-              color: isSolarOnly ? '#38bdf8' : tekInfo.color,
-              padding: '2px 8px',
-              borderRadius: '6px',
-              border: `1px solid ${isSolarOnly ? '#38bdf850' : tekInfo.color + '50'}`
-            }}>
-              {isSolarOnly ? 'Simulador Astronómico STEM' : tekInfo.focusArea}
-            </span>
-          </div>
-          <p className="tab-section-desc" style={{ margin: '4px 0 0', color: '#cbd5e1' }}>
-            {isSolarOnly 
-              ? 'Simulador astronómico 3D interactivo: planetas, lunas, órbitas, satélites Voyager y Nuevos Horizontes dentro de 100tek.'
-              : `${tekInfo.tagline} — ${tekInfo.description}`}
-          </p>
-        </div>
-      </div>
-
-      {/* Herramientas Principales del Pilar */}
-      <div className="admin-form-section">
-        <h4>{isSolarOnly ? '🪐 Configuración del Sistema Solar 3D' : isSecuenciasOnly ? '🔢 Configuración de Secuencias Numéricas' : '⚡ Herramientas de Ciencia, Lógica y STEM'}</h4>
-        
-        {(!isSolarOnly) && (
-          <div className="admin-form-row">
-            <div className="admin-form-group">
-              <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span>🔢 Secuencias Numéricas - Descripción / Enfoque Didáctico</span>
-                <span style={{ fontSize: '0.72rem', background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
-                  TEK-SECUENCIAS-C01
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      <div className="admin-card card-glass animate-fade-in">
+        {/* Banner de Identidad del Pilar */}
+        <div
+          className="admin-nested-header"
+          style={{
+            borderLeft: `4px solid ${tekInfo.color}`,
+            background: `linear-gradient(90deg, ${tekInfo.color}18 0%, transparent 100%)`,
+            padding: '16px 20px',
+            borderRadius: '12px',
+            marginBottom: '18px',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '12px',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <span className="admin-nested-icon" style={{ fontSize: '2.4rem' }}>{tekInfo.icon}</span>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <h3 style={{ margin: 0 }}>Suite {tekInfo.title}</h3>
+                <span
+                  style={{
+                    fontSize: '0.72rem',
+                    fontWeight: 800,
+                    background: `${tekInfo.color}25`,
+                    color: tekInfo.color,
+                    padding: '2px 8px',
+                    borderRadius: '6px',
+                    border: `1px solid ${tekInfo.color}50`,
+                  }}
+                >
+                  {tekInfo.focusArea}
                 </span>
-              </label>
-              <textarea 
-                rows={3} 
-                value={tek100.numberSequencesIntro || ''} 
-                onChange={(e) => handleChange('numberSequencesIntro', e.target.value)} 
-                placeholder="Descripción del generador y solución de secuencias numéricas..."
-              />
+              </div>
+              <p className="tab-section-desc" style={{ margin: '4px 0 0', color: '#cbd5e1' }}>
+                {tekInfo.tagline} — {tekInfo.description}
+              </p>
             </div>
           </div>
-        )}
 
-        {(!isSecuenciasOnly) && (
-          <div className="admin-form-row">
-            <div className="admin-form-group">
-              <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span>🪐 Sistema Solar 3D - Descripción / Enfoque Didáctico</span>
-                <span style={{ fontSize: '0.72rem', background: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
-                  TEK-SOLAR-C01
-                </span>
-              </label>
-              <textarea 
-                rows={3} 
-                value={tek100.solarSystemIntro || ''} 
-                onChange={(e) => handleChange('solarSystemIntro', e.target.value)} 
-                placeholder="Descripción de la simulación interactiva del sistema solar..."
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Catálogo de Módulos y Enlaces Directos */}
-      <div className="admin-form-section">
-        <h4>{isSolarOnly ? '🚀 Acceso Directo al Simulador Espacial' : '🚀 Rutas Didácticas y Simuladores de 100tek'}</h4>
-        <p className="admin-section-help" style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
-          {isSolarOnly 
-            ? 'El simulador del Sistema Solar 3D (TEK-SOLAR-C01) forma parte integral de 100tek y permite explorar órbitas y magnitudes planetarias:'
-            : 'Ciencia, anatomía, lógica y astronomía organizadas bajo el estándar curricular SUTZ-CODE:'}
-        </p>
-
-        <div className="admin-quick-links-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', marginTop: '14px' }}>
-          {(!isSolarOnly) && (
-            <>
-              <a 
-                href="/100tek/secuencias-numericas" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-                style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', borderRadius: '10px' }}
-              >
-                <span>🔢 Secuencias Numéricas</span>
-                <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', background: 'rgba(245,158,11,0.2)', color: '#fbbf24', padding: '2px 6px', borderRadius: '4px' }}>
-                  TEK-SECUENCIAS-C01
-                </span>
-              </a>
-
-              <a 
-                href="/atlas" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-                style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', borderRadius: '10px' }}
-              >
-                <span>🫀 Cuerpo Humano Virtual 3D</span>
-                <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', background: 'rgba(245,158,11,0.2)', color: '#fbbf24', padding: '2px 6px', borderRadius: '4px' }}>
-                  TEK-ATLAS-C01
-                </span>
-              </a>
-            </>
+          {setActiveAdminTab && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => setActiveAdminTab('sutz_modules')}
+            >
+              📦 Ordenar y Accesos ({tekModules.length})
+            </button>
           )}
-
-          <a 
-            href="/100tek/sistema-solar" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-            style={{ 
-              textDecoration: 'none', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'space-between', 
-              padding: '12px 18px', 
-              borderRadius: '10px',
-              background: 'linear-gradient(90deg, #0284c7, #38bdf8)',
-              color: '#ffffff',
-              fontWeight: 700
-            }}
-          >
-            <span>🪐 Abrir Sistema Solar 3D</span>
-            <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', background: 'rgba(0,0,0,0.3)', color: '#ffffff', padding: '2px 6px', borderRadius: '4px' }}>
-              TEK-SOLAR-C01
-            </span>
-          </a>
         </div>
+
+        {/* Sub-pestañas unificadas: Módulos STEM | QR Sistema Solar */}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
+          <button
+            type="button"
+            className={`btn btn-sm ${subTab === 'general' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setSubTab('general')}
+          >
+            ⚡ Módulos y Textos 100tek
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${subTab === 'solar_qr' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setSubTab('solar_qr')}
+          >
+            🪐 QR y Retos Sistema Solar 3D
+          </button>
+        </div>
+
+        {subTab === 'general' && (
+          <>
+            {/* Herramientas Principales del Pilar */}
+            <div className="admin-form-section">
+              <h4>⚡ Configuración de Textos STEM</h4>
+
+              <div className="admin-form-row">
+                <div className="admin-form-group">
+                  <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span>🔢 Secuencias Numéricas - Descripción / Enfoque Didáctico</span>
+                    <span style={{ fontSize: '0.72rem', background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
+                      TEK-SECUENCIAS-C01
+                    </span>
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={tek100.numberSequencesIntro || ''}
+                    onChange={(e) => handleChange('numberSequencesIntro', e.target.value)}
+                    placeholder="Descripción del generador y solución de secuencias numéricas..."
+                  />
+                </div>
+              </div>
+
+              <div className="admin-form-row">
+                <div className="admin-form-group">
+                  <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span>🪐 Sistema Solar 3D - Descripción / Enfoque Didáctico</span>
+                    <span style={{ fontSize: '0.72rem', background: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: 700 }}>
+                      TEK-SOLAR-C01
+                    </span>
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={tek100.solarSystemIntro || ''}
+                    onChange={(e) => handleChange('solarSystemIntro', e.target.value)}
+                    placeholder="Descripción de la simulación interactiva del sistema solar..."
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Catálogo Dinámico de Módulos 100tek */}
+            <div className="admin-form-section">
+              <h4>🚀 Módulos de 100tek ({tekModules.filter((m) => m.enabled).length} activos de {tekModules.length})</h4>
+              <p className="admin-section-help" style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+                Ciencia, anatomía, lógica y astronomía sincronizadas con el Gestor de Módulos Sutz:
+              </p>
+
+              <div
+                className="admin-quick-links-grid"
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '14px' }}
+              >
+                {tekModules.map((mod) => {
+                  const accessInfo = SUTZ_ACCESS_MODE_META[mod.accessMode || 'public'];
+                  return (
+                    <a
+                      key={mod.id}
+                      href={mod.route}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                      style={{
+                        textDecoration: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '10px',
+                        padding: '12px 14px',
+                        borderRadius: '10px',
+                        opacity: mod.enabled ? 1 : 0.55,
+                      }}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                        <span style={{ fontSize: '0.72rem', fontFamily: 'monospace', opacity: 0.7 }}>#{mod.order}</span>
+                        <span>{mod.icon}</span>
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{mod.title}</span>
+                      </span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                        <span style={{ fontSize: '0.72rem' }} title={accessInfo.label}>
+                          {accessInfo.icon}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: '0.7rem',
+                            fontFamily: 'monospace',
+                            background: 'rgba(245,158,11,0.2)',
+                            color: '#fbbf24',
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          {mod.code}
+                        </span>
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </>
+        )}
       </div>
+
+      {subTab === 'solar_qr' && <AdminTabSolarQr />}
     </div>
   );
 }

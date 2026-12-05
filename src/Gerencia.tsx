@@ -17,9 +17,9 @@ import AdminTabInscripciones from './components/admin/AdminTabInscripciones';
 import AdminTabContactos from './components/admin/AdminTabContactos';
 import AdminTabCotizador from './components/admin/AdminTabCotizador';
 import AdminTabMundoVirtual from './components/admin/AdminTabMundoVirtual';
+import AdminTabSutzModules from './components/admin/AdminTabSutzModules';
 import AdminTabCreatika from './components/admin/AdminTabCreatika';
 import AdminTab100tek from './components/admin/AdminTab100tek';
-import AdminTabSolarQr from './components/admin/AdminTabSolarQr';
 import AdminTabTiendaExternal from './components/admin/AdminTabTiendaExternal';
 import AdminTabTechTree from './components/admin/AdminTabTechTree';
 import AdminTabCurriculum from './components/admin/AdminTabCurriculum';
@@ -34,23 +34,25 @@ export default function Gerencia() {
   const onBackToPortal = () => navigate('/');
 
 const VALID_ADMIN_TABS: AdminTabType[] = [
-  'inicio', 'videos', 'neurociencia', 'libros', 'mapa', 'curriculum', 'techtree', 
-  'creatika', '100tek', 'sistema_solar', 'laboratorios', 
+  'inicio', 'videos', 'neurociencia', 'sutz_modules', 'mapa', 'curriculum', 'techtree', 
+  'creatika', '100tek', 'laboratorios', 
   'tienda', 'viaje_del_heroe', 'inscripciones', 'contactos', 'cotizador', 
   'colors', 'pozo_ideas', 'ajustes'
 ];
 
   const [activeAdminTab, setActiveAdminTab] = useState<AdminTabType>(() => {
+    const mapLegacyTab = (raw: string | null): AdminTabType | null => {
+      if (!raw) return null;
+      if (raw === 'sistema_solar') return '100tek';
+      if (raw === 'libros') return 'inicio';
+      return VALID_ADMIN_TABS.includes(raw as AdminTabType) ? (raw as AdminTabType) : null;
+    };
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const tabFromUrl = urlParams.get('tab') as AdminTabType;
-      if (tabFromUrl && VALID_ADMIN_TABS.includes(tabFromUrl)) {
-        return tabFromUrl;
-      }
-      const savedTab = localStorage.getItem('admin_active_tab') as AdminTabType;
-      if (savedTab && VALID_ADMIN_TABS.includes(savedTab)) {
-        return savedTab;
-      }
+      const tabFromUrl = mapLegacyTab(urlParams.get('tab'));
+      if (tabFromUrl) return tabFromUrl;
+      const savedTab = mapLegacyTab(localStorage.getItem('admin_active_tab'));
+      if (savedTab) return savedTab;
     } catch {
       // Fallback
     }
@@ -111,6 +113,7 @@ const VALID_ADMIN_TABS: AdminTabType[] = [
           return {
             ...prev,
             map: config.map || prev.map,
+            sutzModules: config.sutzModules || prev.sutzModules,
             landingConfig: {
               ...prev.landingConfig,
               sections: {
@@ -452,38 +455,28 @@ const VALID_ADMIN_TABS: AdminTabType[] = [
             </div>
           )}
 
-          {activeAdminTab === 'libros' && (
-            <AdminTabInicio 
-              localConfig={localConfig} 
+          {activeAdminTab === 'sutz_modules' && (
+            <AdminTabSutzModules
+              localConfig={localConfig}
               setLocalConfig={setLocalConfig}
-              updateField={updateField} 
-              updateStory={updateStory} 
+              setActiveAdminTab={setActiveAdminTab}
             />
           )}
 
           {activeAdminTab === 'creatika' && (
             <AdminTabCreatika 
               localConfig={localConfig} 
-              updateField={updateField} 
+              updateField={updateField}
+              setActiveAdminTab={setActiveAdminTab}
             />
           )}
 
           {activeAdminTab === '100tek' && (
             <AdminTab100tek 
               localConfig={localConfig} 
-              updateField={updateField} 
+              updateField={updateField}
+              setActiveAdminTab={setActiveAdminTab}
             />
-          )}
-
-          {activeAdminTab === 'sistema_solar' && (
-            <>
-              <AdminTab100tek 
-                localConfig={localConfig} 
-                updateField={updateField} 
-                mode="solar"
-              />
-              <AdminTabSolarQr />
-            </>
           )}
 
           {activeAdminTab === 'mapa' && (
@@ -512,7 +505,8 @@ const VALID_ADMIN_TABS: AdminTabType[] = [
               localConfig={localConfig} 
               setLocalConfig={setLocalConfig} 
               updateModule={updateModule} 
-              updateModuleSkill={updateModuleSkill} 
+              updateModuleSkill={updateModuleSkill}
+              setActiveAdminTab={setActiveAdminTab}
             />
           )}
 
