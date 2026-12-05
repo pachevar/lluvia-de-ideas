@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LandingTopBar from '../components/landing/LandingTopBar';
 import { usePortalConfig } from '../context/PortalConfigContext';
+import { useSutzAccess } from '../context/SutzAccessContext';
 import { getModulesByCategory, SUTZ_ACCESS_MODE_META } from '../config/sutzModulesCatalog';
 import { soundEffects } from '../utils/soundEffects';
 import './CreatikaHub.css';
@@ -9,6 +10,7 @@ import './CreatikaHub.css';
 export default function CreatikaHub() {
   const navigate = useNavigate();
   const { config } = usePortalConfig();
+  const { canAccessModule } = useSutzAccess();
 
   const creatikaApps = useMemo(
     () => getModulesByCategory(config.sutzModules, 'creatika', true),
@@ -51,6 +53,7 @@ export default function CreatikaHub() {
         <div className="creatika-cards-grid">
           {creatikaApps.map((app) => {
             const accessMeta = SUTZ_ACCESS_MODE_META[app.accessMode || 'public'];
+            const accessCheck = canAccessModule(app);
             const cardGradient =
               app.gradient ||
               `linear-gradient(135deg, ${app.accentColor}28 0%, rgba(15,23,42,0.08) 100%)`;
@@ -96,14 +99,22 @@ export default function CreatikaHub() {
                   <button
                     className="creatika-action-btn"
                     style={{
-                      background: `linear-gradient(90deg, ${app.accentColor}, #0284c7)`,
+                      background: accessCheck.allowed
+                        ? `linear-gradient(90deg, ${app.accentColor}, #0284c7)`
+                        : 'linear-gradient(90deg, #d97706, #f59e0b)',
                     }}
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenApp(app.route);
                     }}
                   >
-                    <span>Entrar a la Herramienta</span>
+                    <span>
+                      {accessCheck.allowed
+                        ? accessCheck.grantedBy === 'code'
+                          ? '🔓 Desbloqueado · Entrar'
+                          : 'Entrar a la Herramienta'
+                        : '🔑 Ingresar con Código'}
+                    </span>
                     <span>➔</span>
                   </button>
                 </div>

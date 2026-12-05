@@ -1,0 +1,203 @@
+/* ==========================================================================
+   SUTZ MODULE ACCESS GUARD (Código vía Telegram + Cuenta Autorizada)
+   Neurodiseño oscuro sólido + Ergonomía móvil (>=44px, 16px inputs)
+   ========================================================================== */
+
+.sutz-guard-screen {
+  min-height: 100vh;
+  width: 100%;
+  background: #0b1120;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.sutz-guard-card {
+  width: 100%;
+  max-width: 540px;
+  background: #111827;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 4px solid #f59e0b;
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.sutz-guard-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.sutz-guard-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #172033;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  flex-shrink: 0;
+}
+
+.sutz-guard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  margin-bottom: 6px;
+}
+
+.sutz-guard-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  color: #f8fafc;
+  font-weight: 800;
+}
+
+.sutz-guard-desc {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.sutz-guard-box {
+  background: #172033;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sutz-guard-box-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sutz-guard-form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sutz-guard-input {
+  flex: 1;
+  min-height: 46px;
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #f8fafc;
+  font-size: 16px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  outline: none;
+}
+
+.sutz-guard-input:focus {
+  border-color: #f59e0b;
+}
+
+.sutz-guard-btn {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.sutz-guard-btn:active {
+  transform: scale(0.97);
+}
+
+.sutz-guard-btn.primary {
+  background: #f59e0b;
+  color: #0b1120;
+  border: none;
+}
+
+.sutz-guard-btn.telegram {
+  background: #0ea5e9;
+  color: #0b1120;
+  border: none;
+}
+
+.sutz-guard-btn.secondary {
+  background: #0b1120;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.sutz-guard-alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sutz-guard-alert.error {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fb7185;
+}
+
+.sutz-guard-alert.success {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.sutz-guard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+@media (max-width: 600px) {
+  .sutz-guard-card {
+    padding: 20px 16px;
+  }
+
+  .sutz-guard-form-row {
+    flex-direction: column;
+  }
+
+  .sutz-guard-btn {
+    width: 100%;
+  }
+}

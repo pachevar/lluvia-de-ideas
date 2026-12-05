@@ -1,6 +1,56 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (Sutz Phase 2 Access Control & Core Portal)
+// ===============================================================
+//
+// Collection: users/{userId}
+//   - uid: string (optional on partial update, must equal userId if present)
+//   - email: string | null
+//   - displayName: string | null (max 120 chars)
+//   - photoURL: string | null (max 2048 chars)
+//   - role: string ('student' | 'teacher' | 'admin'; non-admins cannot set 'admin')
+//   - institution: string | null (max 200 chars)
+//   - createdAt / lastLoginAt: timestamp
+//
+// Collection: sutz_access_codes/{codeId}
+//   - status: string ('active' | 'revoked' | 'expired')
+//   - usedCount: number (incremented atomically by +1 on redemption)
+//   - maxUses: number | null (optional cap; <= 0 or null means unlimited)
+//   - lastUsedAt: timestamp | string | number (updated on redemption)
+//
+// Collection: sutz_account_grants/{grantId} (grantId = normalized lowercase email)
+//   - Admin-managed access grants readable only by admin or matching authenticated email.
+//
+// Collection: telegram_outbox/{notifId}
+//   - id: string (required, 1..128 chars)
+//   - status: string ('pending' on create; 'pending'|'sent'|'failed'|'error' on update)
+//   - createdAt: timestamp | string | number (required)
+//   - text: string (required, 1..4096 chars)
+//   - sentAt: timestamp | string | number (optional, daemon update)
+//   - error: string | null (optional, max 1000 chars, daemon update)
+//
+// Collection: telegram_chats/{chatId}
+//   - chatId: string (1..64 chars) | number (required)
+//   - updatedAt: timestamp | string | number (required)
+//   - username / firstName: string | null (optional, max 100 chars)
+//   - title: string | null (optional, max 200 chars)
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions & Domain Validators
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
     // Un usuario es administrador si su correo es lluviadeideaseditorial@gmail.com,
     // si tiene el custom claim token.admin == true o si su documento en /users/{uid} tiene role == 'admin'.
     function isAdmin() {
@@ -10,6 +60,52 @@ service cloud.firestore {
         || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
             && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
       );
+    }
+
+    function isValidUserProfile(data, userId) {
+      return (!('uid' in data) || data.uid == userId)
+        && (!('displayName' in data) || data.displayName == null || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('institution' in data) || data.institution == null || (data.institution is string && data.institution.size() <= 200))
+        && (!('photoURL' in data) || data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 2048))
+        && (!('role' in data) || (data.role is string && data.role.size() > 0 && data.role.size() <= 32));
+    }
+
+    function isValidAccessCodeRedemption() {
+      return resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount', 'lastUsedAt'])
+        && resource.data.usedCount is number
+        && request.resource.data.usedCount is number
+        && request.resource.data.usedCount == resource.data.usedCount + 1
+        && (!('maxUses' in resource.data) || resource.data.maxUses == null || resource.data.maxUses <= 0 || request.resource.data.usedCount <= resource.data.maxUses)
+        && (!('lastUsedAt' in request.resource.data)
+            || request.resource.data.lastUsedAt is timestamp
+            || request.resource.data.lastUsedAt is number
+            || (request.resource.data.lastUsedAt is string && request.resource.data.lastUsedAt.size() <= 64));
+    }
+
+    function isValidTelegramOutboxCreate(data) {
+      return data.keys().hasAll(['id', 'status', 'createdAt', 'text'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.status == 'pending'
+        && data.text is string && data.text.size() > 0 && data.text.size() <= 4096;
+    }
+
+    function isValidTelegramOutboxUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'sentAt', 'error'])
+        && request.resource.data.status is string
+        && request.resource.data.status in ['pending', 'sent', 'failed', 'error']
+        && (!('error' in request.resource.data)
+            || request.resource.data.error == null
+            || (request.resource.data.error is string && request.resource.data.error.size() <= 1000));
+    }
+
+    function isValidTelegramChatWrite(data) {
+      return data.keys().hasAll(['chatId', 'updatedAt'])
+        && ((data.chatId is string && data.chatId.size() > 0 && data.chatId.size() <= 64)
+            || data.chatId is number)
+        && (!('username' in data) || data.username == null || (data.username is string && data.username.size() <= 100))
+        && (!('firstName' in data) || data.firstName == null || (data.firstName is string && data.firstName.size() <= 100))
+        && (!('title' in data) || data.title == null || (data.title is string && data.title.size() <= 200));
     }
 
     // Configuración general del portal y submódulos
@@ -137,12 +233,51 @@ service cloud.firestore {
     // Colección de usuarios del portal (estudiantes, docentes, administradores)
     match /users/{userId} {
       allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
-      allow create, update, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && (isAdmin() || !('role' in request.resource.data) || request.resource.data.role != 'admin');
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && (isAdmin() || !('role' in request.resource.data) || request.resource.data.role != 'admin');
+      allow delete: if request.auth != null && request.auth.uid == userId;
 
       // Subcolecciones de usuario (progreso en Sutz, inventarios, etc.)
       match /{allSubcollections=**} {
         allow read, write: if request.auth != null && (request.auth.uid == userId || isAdmin());
       }
+    }
+
+    // =========================================================================
+    // SUTZ FASE 2: CONTROL DE ACCESO (CÓDIGOS, GRANTS Y PUENTE TELEGRAM)
+    // =========================================================================
+
+    // Códigos de acceso prioritarios (validación por ID exacto sin listar colección)
+    match /sutz_access_codes/{codeId} {
+      allow get: if true;
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || isValidAccessCodeRedemption();
+    }
+
+    // Concesiones de acceso por cuenta (grantId = correo normalizado en minúsculas)
+    match /sutz_account_grants/{grantId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && request.auth.token.email != null && request.auth.token.email.lower() == grantId);
+      allow write: if isAdmin();
+    }
+
+    // Cola de salida hacia el bot de Telegram (leída por daemon con SDK cliente)
+    match /telegram_outbox/{notifId} {
+      allow read: if true;
+      allow create: if isAdmin() || isValidTelegramOutboxCreate(request.resource.data);
+      allow update: if isAdmin() || isValidTelegramOutboxUpdate();
+      allow delete: if isAdmin();
+    }
+
+    // Registro de chats vinculados con el bot de Telegram
+    match /telegram_chats/{chatId} {
+      allow read: if true;
+      allow create, update: if isAdmin() || isValidTelegramChatWrite(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     // =========================================================================

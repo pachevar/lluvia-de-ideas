@@ -7,6 +7,7 @@ import { PortalConfigProvider } from './context/PortalConfigContext'
 import { SutzResourcesProvider } from './context/SutzResourcesContext'
 import { CartProvider } from './context/CartContext'
 import { AuthProvider } from './context/AuthContext'
+import { SutzAccessProvider } from './context/SutzAccessContext'
 
 import ErrorBoundary from './components/ErrorBoundary'
 
@@ -16,11 +17,13 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <PortalConfigProvider>
           <AuthProvider>
-            <SutzResourcesProvider>
-              <CartProvider>
-                <App />
-              </CartProvider>
-            </SutzResourcesProvider>
+            <SutzAccessProvider>
+              <SutzResourcesProvider>
+                <CartProvider>
+                  <App />
+                </CartProvider>
+              </SutzResourcesProvider>
+            </SutzAccessProvider>
           </AuthProvider>
         </PortalConfigProvider>
       </BrowserRouter>

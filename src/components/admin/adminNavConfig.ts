@@ -3,6 +3,7 @@ export type AdminTabType =
   | 'videos'
   | 'neurociencia'
   | 'sutz_modules'
+  | 'sutz_access'
   | 'mapa'
   | 'curriculum'
   | 'techtree'
@@ -188,6 +189,17 @@ export const PILLAR_NAV_CATEGORIES: AdminCategory[] = [
         badge: 'ORDEN & ACCESOS',
         publicRoute: '/sutz',
         roleDescription: 'Organizador central de módulos por categoría con ordenamiento y control de acceso'
+      },
+      {
+        id: 'sutz_access',
+        label: '🔐 Códigos & Accesos (Telegram)',
+        icon: '🔐',
+        description: 'Genera códigos por categoría o módulo, envíalos por Telegram con 1 toque y administra cuentas autorizadas',
+        keywords: ['codigos', 'accesos', 'telegram', 'permisos', 'llaves', 'colegios', 'docentes', 'estudiantes', 'bot'],
+        pillar: 'sutz',
+        badge: 'TELEGRAM & CÓDIGOS',
+        publicRoute: '/sutz',
+        roleDescription: 'Emisión automatizada de códigos de acceso vía Telegram y permisos por cuenta'
       },
       {
         id: 'mapa',

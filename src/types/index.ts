@@ -298,6 +298,68 @@ export interface SutzModuleItem {
   isCustom?: boolean;
 }
 
+export type SutzAccessScopeType = 'all' | 'categories' | 'modules';
+
+export interface SutzAccessCode {
+  id: string; // Código normalizado en mayúsculas (ej: SUTZ-CRK-4821)
+  code: string;
+  label: string; // Ej: "Colegio Valle del Sol - 3ro Básico"
+  institution?: string;
+  scopeType: SutzAccessScopeType;
+  allowedCategories: SutzModuleCategory[];
+  allowedModuleIds: string[];
+  grantedRole: 'student' | 'teacher';
+  status: 'active' | 'revoked' | 'expired';
+  maxUses: number; // 0 = ilimitado
+  usedCount: number;
+  expiresAt?: string; // ISO date string opcional
+  recipientName?: string;
+  recipientPhone?: string; // 8 dígitos o E.164
+  recipientTelegramChatId?: number | string;
+  sentViaTelegramAt?: string;
+  createdAt: string;
+  lastUsedAt?: string;
+  notes?: string;
+}
+
+export interface SutzAccountGrant {
+  id: string; // Correo normalizado en minúsculas
+  email: string;
+  displayName?: string;
+  institution?: string;
+  scopeType: SutzAccessScopeType;
+  allowedCategories: SutzModuleCategory[];
+  allowedModuleIds: string[];
+  grantedRole: 'student' | 'teacher';
+  status: 'active' | 'revoked';
+  expiresAt?: string;
+  createdAt: string;
+  updatedAt: string;
+  notes?: string;
+}
+
+export interface TelegramOutboxItem {
+  id: string;
+  chatId?: number | string | null;
+  phone?: string;
+  parse_mode: 'HTML';
+  text: string;
+  replyMarkupJson?: string; // JSON serializado — NUNCA arrays anidados en Firestore
+  status: 'pending' | 'sent' | 'failed';
+  createdAt: string;
+  sentAt?: string;
+  error?: string;
+  codeId?: string;
+}
+
+export interface TelegramChatRecord {
+  chatId: number | string;
+  username?: string;
+  firstName?: string;
+  phone?: string;
+  updatedAt: string;
+}
+
 export interface PortalConfig {
   hero: {
     slogan: string;

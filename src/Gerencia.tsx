@@ -18,6 +18,7 @@ import AdminTabContactos from './components/admin/AdminTabContactos';
 import AdminTabCotizador from './components/admin/AdminTabCotizador';
 import AdminTabMundoVirtual from './components/admin/AdminTabMundoVirtual';
 import AdminTabSutzModules from './components/admin/AdminTabSutzModules';
+import AdminTabSutzAccess from './components/admin/AdminTabSutzAccess';
 import AdminTabCreatika from './components/admin/AdminTabCreatika';
 import AdminTab100tek from './components/admin/AdminTab100tek';
 import AdminTabTiendaExternal from './components/admin/AdminTabTiendaExternal';
@@ -34,7 +35,7 @@ export default function Gerencia() {
   const onBackToPortal = () => navigate('/');
 
 const VALID_ADMIN_TABS: AdminTabType[] = [
-  'inicio', 'videos', 'neurociencia', 'sutz_modules', 'mapa', 'curriculum', 'techtree', 
+  'inicio', 'videos', 'neurociencia', 'sutz_modules', 'sutz_access', 'mapa', 'curriculum', 'techtree', 
   'creatika', '100tek', 'laboratorios', 
   'tienda', 'viaje_del_heroe', 'inscripciones', 'contactos', 'cotizador', 
   'colors', 'pozo_ideas', 'ajustes'
@@ -459,6 +460,13 @@ const VALID_ADMIN_TABS: AdminTabType[] = [
             <AdminTabSutzModules
               localConfig={localConfig}
               setLocalConfig={setLocalConfig}
+              setActiveAdminTab={setActiveAdminTab}
+            />
+          )}
+
+          {activeAdminTab === 'sutz_access' && (
+            <AdminTabSutzAccess
+              localConfig={localConfig}
               setActiveAdminTab={setActiveAdminTab}
             />
           )}

@@ -262,6 +262,14 @@ export default function AdminTabSutzModules({
           <button
             type="button"
             className="sutz-mod-action-btn"
+            onClick={() => setActiveAdminTab('sutz_access')}
+          >
+            <span>🔐</span>
+            <span>Códigos & Telegram</span>
+          </button>
+          <button
+            type="button"
+            className="sutz-mod-action-btn"
             onClick={() => setActiveAdminTab('mapa')}
           >
             <span>🗺️</span>

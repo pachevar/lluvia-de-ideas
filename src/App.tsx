@@ -2,10 +2,12 @@ import React, { Suspense } from 'react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import './App.css';
 import { useCart } from './context/CartContext';
+import { useSutzAccess } from './context/SutzAccessContext';
 import { CONTACT } from './constants';
 import PageLoader from './components/PageLoader';
 import SoundToggle from './components/SoundToggle';
 import AcademiaQrTaskBanner from './components/AcademiaQrTaskBanner';
+import SutzModuleGuard from './components/sutz/SutzModuleGuard';
 
 import { soundEffects } from './utils/soundEffects';
 
@@ -42,6 +44,7 @@ function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const { cart } = useCart();
+  const { autoUnlockBanner, clearAutoUnlockBanner } = useSutzAccess();
   const currentPath = location.pathname;
 
   const navigateTo = (path: string) => {
@@ -84,63 +87,63 @@ function App() {
             <Route path="/libros" element={<NuestrosLibros />} />
             <Route path="/nuestros-libros" element={<NuestrosLibros />} />
             <Route path="/cuento/:storyId" element={<NuestrosLibros />} />
-            <Route path="/creatika/maquina-de-cuentos" element={<StoryMachine />} />
-            <Route path="/creatika/taller-de-expresion" element={<TallerExpresion />} />
-            <Route path="/taller-de-expresion" element={<TallerExpresion />} />
-            <Route path="/creatika/emprendimiento-en-el-aula" element={<EmprendimientoAula />} />
-            <Route path="/emprendimiento-en-el-aula" element={<EmprendimientoAula />} />
-            <Route path="/creatika/arte-terapia" element={<ArteTerapia />} />
-            <Route path="/arte-terapia" element={<ArteTerapia />} />
-            <Route path="/creatika/calendario-maya" element={<CalendarioMaya />} />
-            <Route path="/calendario-maya" element={<CalendarioMaya />} />
-            <Route path="/creatika/teatro" element={<TeatroEscolar />} />
-            <Route path="/teatro" element={<TeatroEscolar />} />
-            <Route path="/creatika/teoria-del-color" element={<ColorTheory />} />
-            <Route path="/creatika/creacion-de-personajes" element={<CreacionPersonajes />} />
-            <Route path="/creatika/creacion-personajes" element={<CreacionPersonajes />} />
-            <Route path="/creacion-de-personajes" element={<CreacionPersonajes />} />
-            <Route path="/creacion-personajes" element={<CreacionPersonajes />} />
-            <Route path="/creatika/construyendo-el-personaje" element={<ConstruyendoPersonaje />} />
-            <Route path="/creatika/construyendo-personaje" element={<ConstruyendoPersonaje />} />
-            <Route path="/construyendo-el-personaje" element={<ConstruyendoPersonaje />} />
-            <Route path="/construyendo-personaje" element={<ConstruyendoPersonaje />} />
-            <Route path="/personajes" element={<ConstruyendoPersonaje />} />
-            <Route path="/creatika/codigo-docente" element={<CodigoDocente />} />
-            <Route path="/codigo-docente" element={<CodigoDocente />} />
-            <Route path="/creatika/codigo-estudiante" element={<CodigoEstudiante />} />
-            <Route path="/codigo-estudiante" element={<CodigoEstudiante />} />
-            <Route path="/juegos/maquina-de-cuentos" element={<StoryMachine />} />
-            <Route path="/juegos/sistema-solar" element={<SolarSystem />} />
-            <Route path="/juegos/secuencias-numericas" element={<NumberSequences />} />
-            <Route path="/juegos/teoria-del-color" element={<ColorTheory />} />
+            <Route path="/creatika/maquina-de-cuentos" element={<SutzModuleGuard moduleId="maquina-de-cuentos"><StoryMachine /></SutzModuleGuard>} />
+            <Route path="/creatika/taller-de-expresion" element={<SutzModuleGuard moduleId="taller-de-expresion"><TallerExpresion /></SutzModuleGuard>} />
+            <Route path="/taller-de-expresion" element={<SutzModuleGuard moduleId="taller-de-expresion"><TallerExpresion /></SutzModuleGuard>} />
+            <Route path="/creatika/emprendimiento-en-el-aula" element={<SutzModuleGuard moduleId="emprendimiento-en-el-aula"><EmprendimientoAula /></SutzModuleGuard>} />
+            <Route path="/emprendimiento-en-el-aula" element={<SutzModuleGuard moduleId="emprendimiento-en-el-aula"><EmprendimientoAula /></SutzModuleGuard>} />
+            <Route path="/creatika/arte-terapia" element={<SutzModuleGuard moduleId="arte-terapia"><ArteTerapia /></SutzModuleGuard>} />
+            <Route path="/arte-terapia" element={<SutzModuleGuard moduleId="arte-terapia"><ArteTerapia /></SutzModuleGuard>} />
+            <Route path="/creatika/calendario-maya" element={<SutzModuleGuard moduleId="calendario-maya"><CalendarioMaya /></SutzModuleGuard>} />
+            <Route path="/calendario-maya" element={<SutzModuleGuard moduleId="calendario-maya"><CalendarioMaya /></SutzModuleGuard>} />
+            <Route path="/creatika/teatro" element={<SutzModuleGuard moduleId="teatro-escolar"><TeatroEscolar /></SutzModuleGuard>} />
+            <Route path="/teatro" element={<SutzModuleGuard moduleId="teatro-escolar"><TeatroEscolar /></SutzModuleGuard>} />
+            <Route path="/creatika/teoria-del-color" element={<SutzModuleGuard moduleId="teoria-del-color"><ColorTheory /></SutzModuleGuard>} />
+            <Route path="/creatika/creacion-de-personajes" element={<SutzModuleGuard moduleId="creacion-personajes"><CreacionPersonajes /></SutzModuleGuard>} />
+            <Route path="/creatika/creacion-personajes" element={<SutzModuleGuard moduleId="creacion-personajes"><CreacionPersonajes /></SutzModuleGuard>} />
+            <Route path="/creacion-de-personajes" element={<SutzModuleGuard moduleId="creacion-personajes"><CreacionPersonajes /></SutzModuleGuard>} />
+            <Route path="/creacion-personajes" element={<SutzModuleGuard moduleId="creacion-personajes"><CreacionPersonajes /></SutzModuleGuard>} />
+            <Route path="/creatika/construyendo-el-personaje" element={<SutzModuleGuard moduleId="construyendo-el-personaje"><ConstruyendoPersonaje /></SutzModuleGuard>} />
+            <Route path="/creatika/construyendo-personaje" element={<SutzModuleGuard moduleId="construyendo-el-personaje"><ConstruyendoPersonaje /></SutzModuleGuard>} />
+            <Route path="/construyendo-el-personaje" element={<SutzModuleGuard moduleId="construyendo-el-personaje"><ConstruyendoPersonaje /></SutzModuleGuard>} />
+            <Route path="/construyendo-personaje" element={<SutzModuleGuard moduleId="construyendo-el-personaje"><ConstruyendoPersonaje /></SutzModuleGuard>} />
+            <Route path="/personajes" element={<SutzModuleGuard moduleId="construyendo-el-personaje"><ConstruyendoPersonaje /></SutzModuleGuard>} />
+            <Route path="/creatika/codigo-docente" element={<SutzModuleGuard moduleId="codigo-docente"><CodigoDocente /></SutzModuleGuard>} />
+            <Route path="/codigo-docente" element={<SutzModuleGuard moduleId="codigo-docente"><CodigoDocente /></SutzModuleGuard>} />
+            <Route path="/creatika/codigo-estudiante" element={<SutzModuleGuard moduleId="codigo-estudiante"><CodigoEstudiante /></SutzModuleGuard>} />
+            <Route path="/codigo-estudiante" element={<SutzModuleGuard moduleId="codigo-estudiante"><CodigoEstudiante /></SutzModuleGuard>} />
+            <Route path="/juegos/maquina-de-cuentos" element={<SutzModuleGuard moduleId="maquina-de-cuentos"><StoryMachine /></SutzModuleGuard>} />
+            <Route path="/juegos/sistema-solar" element={<SutzModuleGuard moduleId="sistema-solar"><SolarSystem /></SutzModuleGuard>} />
+            <Route path="/juegos/secuencias-numericas" element={<SutzModuleGuard moduleId="secuencias-numericas"><NumberSequences /></SutzModuleGuard>} />
+            <Route path="/juegos/teoria-del-color" element={<SutzModuleGuard moduleId="teoria-del-color"><ColorTheory /></SutzModuleGuard>} />
             <Route path="/universo-de-juracan" element={<Juracan />} />
-            <Route path="/laboratorios" element={<Laboratorios />} />
-            <Route path="/laboratorios/:labId" element={<Laboratorios />} />
-            <Route path="/animacion-educativa" element={<Laboratorios />} />
-            <Route path="/animacion-educativa/inscripcion" element={<Laboratorios />} />
-            <Route path="/inscripcion-animacion" element={<Laboratorios />} />
-            <Route path="/robotica-educativa" element={<Laboratorios />} />
-            <Route path="/pensamiento-cientifico" element={<Laboratorios />} />
+            <Route path="/laboratorios" element={<SutzModuleGuard moduleId="laboratorios-home"><Laboratorios /></SutzModuleGuard>} />
+            <Route path="/laboratorios/:labId" element={<SutzModuleGuard moduleId="laboratorios-home"><Laboratorios /></SutzModuleGuard>} />
+            <Route path="/animacion-educativa" element={<SutzModuleGuard moduleId="lab-animacion"><Laboratorios /></SutzModuleGuard>} />
+            <Route path="/animacion-educativa/inscripcion" element={<SutzModuleGuard moduleId="lab-animacion"><Laboratorios /></SutzModuleGuard>} />
+            <Route path="/inscripcion-animacion" element={<SutzModuleGuard moduleId="lab-animacion"><Laboratorios /></SutzModuleGuard>} />
+            <Route path="/robotica-educativa" element={<SutzModuleGuard moduleId="lab-robotica"><Laboratorios /></SutzModuleGuard>} />
+            <Route path="/pensamiento-cientifico" element={<SutzModuleGuard moduleId="lab-cientifico"><Laboratorios /></SutzModuleGuard>} />
             <Route path="/creatika" element={<CreatikaHub />} />
-            <Route path="/maquina-de-cuentos" element={<StoryMachine />} />
-            <Route path="/teoria-del-color" element={<ColorTheory />} />
-            <Route path="/100tek" element={<NumberSequences />} />
-            <Route path="/secuencias-numericas" element={<NumberSequences />} />
-            <Route path="/sistema-solar" element={<SolarSystem />} />
+            <Route path="/maquina-de-cuentos" element={<SutzModuleGuard moduleId="maquina-de-cuentos"><StoryMachine /></SutzModuleGuard>} />
+            <Route path="/teoria-del-color" element={<SutzModuleGuard moduleId="teoria-del-color"><ColorTheory /></SutzModuleGuard>} />
+            <Route path="/100tek" element={<SutzModuleGuard moduleId="secuencias-numericas"><NumberSequences /></SutzModuleGuard>} />
+            <Route path="/secuencias-numericas" element={<SutzModuleGuard moduleId="secuencias-numericas"><NumberSequences /></SutzModuleGuard>} />
+            <Route path="/sistema-solar" element={<SutzModuleGuard moduleId="sistema-solar"><SolarSystem /></SutzModuleGuard>} />
             <Route path="/gerencia" element={<Gerencia />} />
             <Route path="/gerencia/*" element={<Gerencia />} />
-            <Route path="/100tek/secuencias-numericas" element={<NumberSequences />} />
-            <Route path="/100tek/teoria-del-color" element={<ColorTheory />} />
-            <Route path="/100tek/sistema-solar" element={<SolarSystem />} />
-            <Route path="/100tek/atlas" element={<AtlasAnatomia />} />
-            <Route path="/atlas" element={<AtlasAnatomia />} />
-            <Route path="/atlas/*" element={<AtlasAnatomia />} />
-            <Route path="/anatomia" element={<AtlasAnatomia />} />
-            <Route path="/recursos/atlas" element={<AtlasAnatomia />} />
-            <Route path="/herramientas/teoria-del-color" element={<ColorTheory />} />
-            <Route path="/gran-galeria" element={<GranGaleria />} />
-            <Route path="/galeria" element={<GranGaleria />} />
-            <Route path="/concursos-estudiantiles" element={<GranGaleria />} />
+            <Route path="/100tek/secuencias-numericas" element={<SutzModuleGuard moduleId="secuencias-numericas"><NumberSequences /></SutzModuleGuard>} />
+            <Route path="/100tek/teoria-del-color" element={<SutzModuleGuard moduleId="teoria-del-color"><ColorTheory /></SutzModuleGuard>} />
+            <Route path="/100tek/sistema-solar" element={<SutzModuleGuard moduleId="sistema-solar"><SolarSystem /></SutzModuleGuard>} />
+            <Route path="/100tek/atlas" element={<SutzModuleGuard moduleId="atlas-anatomia"><AtlasAnatomia /></SutzModuleGuard>} />
+            <Route path="/atlas" element={<SutzModuleGuard moduleId="atlas-anatomia"><AtlasAnatomia /></SutzModuleGuard>} />
+            <Route path="/atlas/*" element={<SutzModuleGuard moduleId="atlas-anatomia"><AtlasAnatomia /></SutzModuleGuard>} />
+            <Route path="/anatomia" element={<SutzModuleGuard moduleId="atlas-anatomia"><AtlasAnatomia /></SutzModuleGuard>} />
+            <Route path="/recursos/atlas" element={<SutzModuleGuard moduleId="atlas-anatomia"><AtlasAnatomia /></SutzModuleGuard>} />
+            <Route path="/herramientas/teoria-del-color" element={<SutzModuleGuard moduleId="teoria-del-color"><ColorTheory /></SutzModuleGuard>} />
+            <Route path="/gran-galeria" element={<SutzModuleGuard moduleId="gran-galeria"><GranGaleria /></SutzModuleGuard>} />
+            <Route path="/galeria" element={<SutzModuleGuard moduleId="gran-galeria"><GranGaleria /></SutzModuleGuard>} />
+            <Route path="/concursos-estudiantiles" element={<SutzModuleGuard moduleId="gran-galeria"><GranGaleria /></SutzModuleGuard>} />
             <Route path="/mercado" element={<MercadoRedirect />} />
             <Route path="/mercado/:productId" element={<MercadoRedirect />} />
             <Route path="/tienda" element={<MercadoRedirect />} />
@@ -162,6 +165,42 @@ function App() {
 
       {/* AcademiaQR Dynamic Task Banner (Active only when referred from AcademiaQR) */}
       <AcademiaQrTaskBanner />
+
+      {/* Banner de activación 1-Toque desde Telegram */}
+      {autoUnlockBanner && (
+        <div
+          role="status"
+          style={{
+            position: 'fixed',
+            top: '16px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 9999,
+            background: '#0f172a',
+            border: '1px solid #10b981',
+            color: '#34d399',
+            padding: '12px 18px',
+            borderRadius: '14px',
+            fontWeight: 700,
+            fontSize: '0.9rem',
+            boxShadow: '0 12px 30px rgba(0,0,0,0.55)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            maxWidth: '92vw',
+          }}
+        >
+          <span>{autoUnlockBanner}</span>
+          <button
+            type="button"
+            onClick={clearAutoUnlockBanner}
+            style={{ color: '#e2e8f0', fontWeight: 800, cursor: 'pointer' }}
+            aria-label="Cerrar aviso"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Floating Action Buttons (Audio & WhatsApp - Ocultos en Sutz, Mercado y Atlas para no tapar contenido) */}
       {!isSutzView && !isMercadoView && !isAtlasView && (
