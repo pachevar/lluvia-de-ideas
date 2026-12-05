@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "bot": "node scripts/telegram_bot_service.js"
+    "preview": "vite preview"
   },
   "dependencies": {
     "firebase": "^12.14.0",

@@ -426,19 +426,6 @@ export const DEFAULT_CONFIG: PortalConfig = {
       action: { type: "navigate", target: "/100tek/sistema-solar" }
     },
     {
-      id: "-1,0",
-      row: -1,
-      col: 0,
-      title: "Bingotenango",
-      code: "MKT-BINGO-C01",
-      glowColor: "rgba(239, 68, 68, 0.85)",
-      pillar: "mercado",
-      layerBg: { type: "none", value: "" },
-      layerDeco: { type: "none", value: "" },
-      layerInteractive: { type: "icon", value: "🎲" },
-      action: { type: "navigate", target: "/juegos/bingo" }
-    },
-    {
       id: "1,0",
       row: 1,
       col: 0,

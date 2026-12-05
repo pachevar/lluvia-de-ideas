@@ -159,11 +159,10 @@ export function getHexPillarInfo(hex: CustomHexagon): HexPillarInfo | null {
       return HEX_PILLARS.lab;
     }
 
-    // Mercado (Bingo, Boletos, Cotizador)
+    // Mercado (Tienda, Cotizador)
     if (
-      targetLower.includes('/juegos/bingo') || 
-      targetLower.includes('/bingo') || 
-      targetLower.includes('/mercado')
+      targetLower.includes('/mercado') ||
+      targetLower.includes('/tienda')
     ) {
       return HEX_PILLARS.mercado;
     }
@@ -205,7 +204,7 @@ export function getHexPillarInfo(hex: CustomHexagon): HexPillarInfo | null {
     if (title.includes('lab') || title.includes('laboratorio') || title.includes('robótica') || title.includes('robotica') || title.includes('animación') || title.includes('animacion') || title.includes('científico') || title.includes('cientifico')) {
       return HEX_PILLARS.lab;
     }
-    if (title.includes('bingo') || title.includes('mercado') || title.includes('boleto')) {
+    if (title.includes('mercado')) {
       return HEX_PILLARS.mercado;
     }
     if (title.includes('juracán') || title.includes('juracan') || title.includes('sutz') || title.includes('camazotz') || title.includes('ixkik') || title.includes('ixmukané') || title.includes('ququmatz')) {

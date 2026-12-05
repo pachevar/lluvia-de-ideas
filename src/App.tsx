@@ -17,8 +17,6 @@ const CotizacionView = React.lazy(() => import('./CotizacionView'));
 const Sutz = React.lazy(() => import('./pages/Sutz'));
 const Juracan = React.lazy(() => import('./pages/Juracan'));
 const Laboratorios = React.lazy(() => import('./pages/Laboratorios'));
-const BingoHub = React.lazy(() => import('./components/games/BingoHub'));
-const BingoCardView = React.lazy(() => import('./components/games/BingoCardView'));
 const StoryMachine = React.lazy(() => import('./components/games/StoryMachine'));
 const ColorTheory = React.lazy(() => import('./pages/ColorTheory'));
 const SolarSystem = React.lazy(() => import('./pages/SolarSystem'));
@@ -30,8 +28,6 @@ const NuestrosLibros = React.lazy(() => import('./pages/NuestrosLibros'));
 const Neurociencia = React.lazy(() => import('./pages/Neurociencia'));
 const ConstruyendoPersonaje = React.lazy(() => import('./pages/ConstruyendoPersonaje'));
 const CreacionPersonajes = React.lazy(() => import('./pages/CreacionPersonajes'));
-const BingoBoletos = React.lazy(() => import('./pages/BingoBoletos'));
-const BingoBoletosConfirmacion = React.lazy(() => import('./pages/BingoBoletosConfirmacion'));
 const GranGaleria = React.lazy(() => import('./pages/GranGaleria'));
 const MercadoRedirect = React.lazy(() => import('./pages/MercadoRedirect'));
 const AtlasAnatomia = React.lazy(() => import('./pages/AtlasAnatomia'));
@@ -71,15 +67,12 @@ function App() {
     );
   }
 
-  const isBoletosView = currentPath.includes('/boletos');
-  const isBingoCardView = currentPath.includes('/juegos/bingo') || currentPath.includes('/bingo');
   const isSutzView = currentPath === '/sutz' || currentPath.startsWith('/sutz') || currentPath === '/mundo-virtual';
   const isMercadoView = currentPath.startsWith('/mercado') || currentPath.startsWith('/tienda') || currentPath.startsWith('/catalogo');
-  const isCartonView = currentPath.includes('/carton');
   const isAtlasView = currentPath.startsWith('/atlas') || currentPath === '/anatomia' || currentPath.startsWith('/recursos/atlas') || currentPath === '/100tek/atlas';
 
   return (
-    <div className={`app-container ${isBoletosView || isBingoCardView ? 'boletos-view-full' : ''} ${isSutzView ? 'sutz-view-full' : ''} ${isMercadoView ? 'mercado-view-full' : ''} ${isAtlasView ? 'atlas-view-full' : ''}`}>
+    <div className={`app-container ${isSutzView ? 'sutz-view-full' : ''} ${isMercadoView ? 'mercado-view-full' : ''} ${isAtlasView ? 'atlas-view-full' : ''}`}>
       {/* Main Content Area */}
       <main className="main-content">
         <Suspense fallback={<PageLoader />}>
@@ -120,12 +113,6 @@ function App() {
             <Route path="/juegos/sistema-solar" element={<SolarSystem />} />
             <Route path="/juegos/secuencias-numericas" element={<NumberSequences />} />
             <Route path="/juegos/teoria-del-color" element={<ColorTheory />} />
-            <Route path="/juegos/bingo" element={<BingoHub />} />
-            <Route path="/juegos/bingo/boletos" element={<BingoBoletos />} />
-            <Route path="/bingo/boletos" element={<BingoBoletos />} />
-            <Route path="/juegos/bingo/boletos/confirmacion" element={<BingoBoletosConfirmacion />} />
-            <Route path="/bingo/boletos/confirmacion" element={<BingoBoletosConfirmacion />} />
-            <Route path="/juegos/bingo/carton/:cartonId" element={<BingoCardView />} />
             <Route path="/universo-de-juracan" element={<Juracan />} />
             <Route path="/laboratorios" element={<Laboratorios />} />
             <Route path="/laboratorios/:labId" element={<Laboratorios />} />
@@ -137,8 +124,6 @@ function App() {
             <Route path="/creatika" element={<CreatikaHub />} />
             <Route path="/maquina-de-cuentos" element={<StoryMachine />} />
             <Route path="/teoria-del-color" element={<ColorTheory />} />
-            <Route path="/bingo" element={<BingoHub />} />
-            <Route path="/juegos" element={<BingoHub />} />
             <Route path="/100tek" element={<NumberSequences />} />
             <Route path="/secuencias-numericas" element={<NumberSequences />} />
             <Route path="/sistema-solar" element={<SolarSystem />} />
@@ -168,8 +153,8 @@ function App() {
         </Suspense>
       </main>
 
-      {/* Footer (oculto en el lobby/salas de bingo, Sutz, Mercado y Atlas para experiencia inmersiva limpia) */}
-      {!currentPath.includes('/bingo') && currentPath !== '/juegos' && !isSutzView && !isMercadoView && !isAtlasView && (
+      {/* Footer (oculto en Sutz, Mercado y Atlas para experiencia inmersiva limpia) */}
+      {!isSutzView && !isMercadoView && !isAtlasView && (
         <footer className="app-footer card-glass">
           <p>© 2026 Editorial Lluvia de Ideas. Todos los derechos reservados.</p>
         </footer>
@@ -178,8 +163,8 @@ function App() {
       {/* AcademiaQR Dynamic Task Banner (Active only when referred from AcademiaQR) */}
       <AcademiaQrTaskBanner />
 
-      {/* Floating Action Buttons (Audio & WhatsApp - Ocultos en Sutz, Mercado, Atlas y en el Cartón de Bingo para no tapar contenido) */}
-      {!isSutzView && !isCartonView && !isMercadoView && !isAtlasView && (
+      {/* Floating Action Buttons (Audio & WhatsApp - Ocultos en Sutz, Mercado y Atlas para no tapar contenido) */}
+      {!isSutzView && !isMercadoView && !isAtlasView && (
         <div className="floating-action-buttons">
           {/* Floating Sound Toggle */}
           <SoundToggle />

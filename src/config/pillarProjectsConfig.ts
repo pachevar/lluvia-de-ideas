@@ -26,7 +26,7 @@ export const PILLAR_CATEGORIES: PillarCategory[] = [
   { id: '100tek', name: '100tek (Ciencia, Lógica & Tecnología)', label: '100tek', icon: '⚡' },
   { id: 'tienda', name: 'Tienda (Catálogo de Cuentos & Libros)', label: 'Tienda', icon: '📚' },
   { id: 'lab', name: 'LAB (Prácticas, Talleres & Guías)', label: 'LAB', icon: '🧪' },
-  { id: 'mercado', name: 'Mercado (Bingotenango & Taquilla)', label: 'Mercado', icon: '🛍️' },
+  { id: 'mercado', name: 'Mercado (Tienda & Cotizador)', label: 'Mercado', icon: '🛍️' },
   { id: 'gran_galeria', name: 'Gran Galería (Banco de Proyectos & Propuestas)', label: 'Gran Galería', icon: '💡' },
   { id: 'sutz', name: 'Sutz (Mundo Virtual, Árbol & Relatos)', label: 'Sutz', icon: '☁️' },
   { id: 'personalizados', name: 'Nuevas Apps & Páginas Propias', label: 'Personalizados', icon: '⭐' },
@@ -59,9 +59,7 @@ export const BUILTIN_PILLAR_ROUTES: PillarAppRoute[] = [
   { id: 'lab_robotica', code: 'LAB-ROBOTICA-C01', label: '🤖 LAB Robótica Educativa', target: '/robotica-educativa', type: 'navigate', pillarId: 'lab' },
   { id: 'lab_cientifico', code: 'LAB-CIENTIFICO-C01', label: '💡 LAB Pensamiento Científico', target: '/pensamiento-cientifico', type: 'navigate', pillarId: 'lab' },
 
-  // 🛍️ Mercado (Bingotenango & Comercial)
-  { id: 'mercado_bingo_lobby', code: 'MKT-BINGO-C01', label: '🎲 Bingotenango (Lobby & Dinámica)', target: '/juegos/bingo', type: 'navigate', pillarId: 'mercado' },
-  { id: 'mercado_bingo_boletos', code: 'MKT-BOLETOS-C01', label: '🎟️ Boletos Bingotenango', target: '/juegos/bingo/boletos', type: 'navigate', pillarId: 'mercado' },
+  // 🛍️ Mercado (Comercial & Presupuestos)
   { id: 'mercado_cotizador', code: 'MKT-COTIZADOR-C01', label: '💼 Cotizador Web', target: '/gerencia', type: 'navigate', pillarId: 'mercado' },
 
   // 🏛️ Gran Galería (Pergamino del Escriba, Museo Virtual, Videos & Concursos)

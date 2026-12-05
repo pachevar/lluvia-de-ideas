@@ -1,7 +1,7 @@
 /**
  * webNotificationUtils.ts
  * Utilidades para solicitar permisos y emitir notificaciones nativas del navegador
- * para entregas de boletos, cartones y recordatorios de partida en Bingotenango.
+ * dentro del ecosistema educativo Sutz y Lluvia de Ideas.
  */
 
 export const isNotificationSupported = (): boolean => {
@@ -42,7 +42,7 @@ export const triggerBrowserNotification = (
     const notification = new Notification(title, {
       body: options.body,
       icon: options.icon || '/favicon.svg',
-      tag: options.tag || 'bingotenango-notification',
+      tag: options.tag || 'sutz-portal-notification',
       badge: '/favicon.svg',
     });
 
@@ -63,7 +63,7 @@ export const triggerBrowserNotification = (
         registration.showNotification(title, {
           body: options.body,
           icon: options.icon || '/favicon.svg',
-          tag: options.tag || 'bingotenango-notification',
+          tag: options.tag || 'sutz-portal-notification',
           data: { url: options.url },
         });
       });

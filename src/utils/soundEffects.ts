@@ -225,7 +225,7 @@ class SoundManager {
     this.playMathChime(false);
   }
 
-  public playBingoBall() {
+  public playPopTone() {
     if (this.muted) return;
     this.initContext();
     if (!this.ctx) return;

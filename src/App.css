@@ -12,8 +12,7 @@
   transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Modo Full-Width para Tienda Oficial de Boletos, Mundo Virtual Sutz y Mercado Pedagógico (elimina contenedor negro y ocupa todo el ancho y alto del monitor) */
-.app-container.boletos-view-full,
+/* Modo Full-Width para Mundo Virtual Sutz y Mercado Pedagógico (elimina contenedor negro y ocupa todo el ancho y alto del monitor) */
 .app-container.sutz-view-full,
 .app-container.mercado-view-full {
   max-width: 100vw !important;
@@ -26,7 +25,6 @@
   overflow-x: hidden !important;
 }
 
-.app-container.boletos-view-full .main-content,
 .app-container.sutz-view-full .main-content,
 .app-container.mercado-view-full .main-content {
   width: 100% !important;
@@ -35,7 +33,6 @@
   padding: 0 !important;
 }
 
-.app-container.boletos-view-full .app-footer,
 .app-container.sutz-view-full .app-footer,
 .app-container.mercado-view-full .app-footer {
   display: none !important;

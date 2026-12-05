@@ -667,14 +667,6 @@ export default function Home() {
               </div>
 
               <div className="hs-highlight-item">
-                <div className="hs-highlight-icon-box">🎲</div>
-                <div className="hs-highlight-text">
-                  <span className="hs-highlight-title">Bingotenango Gamificado</span>
-                  <span className="hs-highlight-desc">Dinámica lúdica digital para el repaso interactivo y competitivo de saberes en comunidad.</span>
-                </div>
-              </div>
-
-              <div className="hs-highlight-item">
                 <div className="hs-highlight-icon-box">🧠</div>
                 <div className="hs-highlight-text">
                   <span className="hs-highlight-title">Neurociencia en el Aula</span>

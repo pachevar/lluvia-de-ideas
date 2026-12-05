@@ -193,7 +193,7 @@ export const autoDispatchPurchaseToTelegramIfLinked = async (params: {
         },
         {
           text: '🛒 Tienda de Boletos',
-          url: 'https://lluviadeideas-educativo.web.app/juegos/bingo/boletos'
+          url: `${(import.meta.env.VITE_PUBLIC_APP_URL || window.location.origin).replace(/\/+$/, '')}/juegos/bingo/boletos`
         }
       ]
     ];

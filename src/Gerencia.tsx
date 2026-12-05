@@ -16,7 +16,6 @@ import AdminColorsTab from './components/admin/AdminColorsTab';
 import AdminTabInscripciones from './components/admin/AdminTabInscripciones';
 import AdminTabContactos from './components/admin/AdminTabContactos';
 import AdminTabCotizador from './components/admin/AdminTabCotizador';
-import AdminBingoTab from './components/admin/AdminBingoTab';
 import AdminTabMundoVirtual from './components/admin/AdminTabMundoVirtual';
 import AdminTabCreatika from './components/admin/AdminTabCreatika';
 import AdminTab100tek from './components/admin/AdminTab100tek';
@@ -36,7 +35,7 @@ export default function Gerencia() {
 
 const VALID_ADMIN_TABS: AdminTabType[] = [
   'inicio', 'videos', 'neurociencia', 'libros', 'mapa', 'curriculum', 'techtree', 
-  'creatika', '100tek', 'sistema_solar', 'laboratorios', 'bingo', 
+  'creatika', '100tek', 'sistema_solar', 'laboratorios', 
   'tienda', 'viaje_del_heroe', 'inscripciones', 'contactos', 'cotizador', 
   'colors', 'pozo_ideas', 'ajustes'
 ];
@@ -545,10 +544,6 @@ const VALID_ADMIN_TABS: AdminTabType[] = [
 
           {activeAdminTab === 'cotizador' && (
             <AdminTabCotizador />
-          )}
-
-          {activeAdminTab === 'bingo' && (
-            <AdminBingoTab />
           )}
 
           {activeAdminTab === 'pozo_ideas' && localConfig && (

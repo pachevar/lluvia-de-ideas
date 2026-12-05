@@ -493,22 +493,8 @@ export const SUTZ_CURRICULUM_MODULES: SutzModuleContent[] = [
   },
 
   // =========================================================================
-  // 🛍️ MERCADO & 📚 TIENDA (Lúdica, Economía & Catálogo)
+  // 📚 TIENDA (Catálogo & Productos)
   // =========================================================================
-  {
-    code: 'MKT-BINGO-C01',
-    pillarId: 'mercado',
-    pillarName: 'Mercado',
-    title: 'Bingotenango',
-    icon: '🎲',
-    type: 'juego',
-    route: '/juegos/bingo',
-    hexCoord: { row: -1, col: 0 },
-    summary: 'Plataforma multijugador interactiva de bingo tradicional guatemalteco con bolillero y cartones en línea.',
-    pedagogicalCompetency: 'Atención focalizada, agilidad auditiva y convivencia lúdica comunitaria.',
-    challenges: [],
-    projects: []
-  },
   {
     code: 'TND-LIBROS-C01',
     pillarId: 'tienda',

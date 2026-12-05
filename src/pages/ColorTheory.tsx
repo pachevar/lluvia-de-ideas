@@ -664,7 +664,7 @@ export default function ColorTheory() {
                       className="add-to-mix-btn"
                       onClick={(e) => {
                         e.stopPropagation();
-                        soundEffects.playBingoBall();
+                        soundEffects.playPopTone();
                         handleAddWeightForMix(guardian);
                       }}
                       disabled={weightedMix.length >= 4 && !mixItem}
@@ -795,7 +795,7 @@ export default function ColorTheory() {
                 <button
                   className="btn-panel-add-mix"
                   onClick={() => {
-                    soundEffects.playBingoBall();
+                    soundEffects.playPopTone();
                     handleAddWeightForMix(selectedGuardian);
                   }}
                   disabled={weightedMix.length >= 4 && !weightedMix.find(m => m.guardian.id === selectedGuardian.id)}

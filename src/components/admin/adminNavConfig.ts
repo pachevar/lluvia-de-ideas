@@ -10,7 +10,6 @@ export type AdminTabType =
   | '100tek' 
   | 'sistema_solar'
   | 'laboratorios'
-  | 'bingo' 
   | 'tienda' 
   | 'viaje_del_heroe'
   | 'inscripciones' 
@@ -134,8 +133,8 @@ export const PILLAR_REGISTRY: Record<EducationalPillar, PillarDefinition> = {
     id: 'mercado',
     title: 'Mercado',
     tagline: 'Tienda en Línea y Servicios',
-    focusArea: 'Catálogo de Cuentos, Boletos y Cotizaciones',
-    description: 'Tienda oficial en línea: catálogo de cuentos infantiles, taquilla digital de boletos y cotizador web.',
+    focusArea: 'Catálogo de Cuentos y Cotizaciones',
+    description: 'Tienda oficial en línea: catálogo de cuentos infantiles y cotizador web.',
     icon: '🛍️',
     targetTab: 'tienda',
     color: '#14b8a6',
@@ -313,7 +312,7 @@ export const PILLAR_NAV_CATEGORIES: AdminCategory[] = [
   // 5. 🛍️ MERCADO: Tienda en Línea
   {
     id: 'cat_mercado',
-    title: '🛍️ Mercado (Tienda en Línea & Boletos)',
+    title: '🛍️ Mercado (Tienda en Línea)',
     icon: '🛍️',
     projectPillar: 'mercado',
     badge: 'TIENDA & COMERCIO',
@@ -328,16 +327,6 @@ export const PILLAR_NAV_CATEGORIES: AdminCategory[] = [
         pillar: 'mercado',
         publicRoute: '/mercado',
         roleDescription: 'Panel de control de productos, inventario, precios y promociones del mercado en línea'
-      },
-      {
-        id: 'bingo',
-        label: '🎲 Bingotenango (Bingo Digital, Tómbola & Boletos)',
-        icon: '🎲',
-        description: 'Control de tómbola 3D, cartones, códigos, patrocinadores y venta de boletos digitales',
-        keywords: ['bingotenango', 'bingo', 'juegos', 'cartones', 'bingo virtual', 'masivo', 'tombola', 'premios', 'boletos', 'mercado'],
-        pillar: 'mercado',
-        publicRoute: '/juegos/bingo',
-        roleDescription: 'Dinámica comercial y lúdica masiva con venta de boletos y tómbola virtual'
       },
       {
         id: 'cotizador',
